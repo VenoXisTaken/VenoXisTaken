@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VenoX</title>
+<meta name="description" content="Yaptıklarım ve kullandığım teknolojiler, gezilebilen bir grafikte.">
+<meta name="theme-color" content="#141519">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230c0e12' stroke='%23dfe5ec' stroke-width='1.5'/%3E%3Cpath d='M10 11l6 11 6-11' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--yazi:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#141519;overflow:hidden;overscroll-behavior:none}
+body{font:400 15px/1.5 var(--yazi);color:#c3c9d1}
+#sahne{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#sahne.tut{cursor:grabbing}#sahne.uzer{cursor:pointer}
+#panel{position:fixed;right:max(28px,env(safe-area-inset-right));top:50%;width:324px;max-height:calc(100dvh - 56px);overflow:auto;padding:22px 24px 24px;border-radius:16px;background:rgba(24,26,31,.92);border:1px solid color-mix(in srgb,var(--r1,#fff) 26%,transparent);opacity:0;visibility:hidden;transform:translate(14px,-50%);transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s .5s}
+#panel.acik{opacity:1;visibility:visible;transform:translate(0,-50%);transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1)}
+#panel h1{margin:0 34px 6px 0;font-size:21px;line-height:1.25;font-weight:600;color:#fff;text-wrap:balance}
+#panel p{margin:0;text-wrap:pretty}
+#panel ul{list-style:none;margin:18px 0 0;padding:0}
+#panel li button{all:unset;display:block;width:100%;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);cursor:pointer;font-size:14px;color:#9fa7b1}
+#panel li b{display:block;font-weight:500;font-size:15.5px;color:#eef0f3}
+#panel li button:hover b{color:var(--r1)}
+#panel .alt{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+#panel .alt a,#panel .alt button{all:unset;cursor:pointer;color:var(--r1,#fff);font-size:14.5px;padding:4px 0}
+#panel .alt a:hover,#panel .alt button:hover{text-decoration:underline;text-underline-offset:4px}
+#kapat{all:unset;position:absolute;right:12px;top:14px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;cursor:pointer;color:#8b94a0}
+#kapat:hover{color:#fff;background:rgba(255,255,255,.06)}
+:is(#panel,#ipucu) :focus-visible,#kapat:focus-visible{outline:2px solid var(--r1,#fff);outline-offset:3px;border-radius:6px}
+#ipucu{position:fixed;left:max(28px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));font-size:13.5px;color:#7f8894;opacity:0;transition:opacity .8s;pointer-events:none}
+#ipucu.acik{opacity:1}
+#liste{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#yedek{display:none;position:fixed;inset:0;width:100%;height:100%;object-fit:contain}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+#panel{right:12px;left:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-height:46dvh;transform:translate(0,16px)}
+#panel.acik{transform:none}#ipucu{display:none}#panel{background:rgba(24,26,31,.97)}}
+@media (prefers-reduced-motion:reduce){#panel,#panel.acik,#ipucu{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sahne" aria-hidden="true"></canvas>
+<img id="yedek" alt="VenoX ilişki grafiği">
+<nav id="liste" aria-label="Düğümler"></nav>
+<section id="panel" aria-live="polite"><button id="kapat" aria-label="Kapat"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div id="icerik"></div></section>
+<div id="ipucu">Sürükle, yaklaştır, bir düğüme tıkla</div>
+<script type="module" src="graf.js"></script>
+</body>
+</html>
